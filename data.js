@@ -25,7 +25,7 @@ window.PROJECTS = [
     ],
     stack: ["Node.js", "WebSockets", "SQLite", "Glicko-2", "Three.js", "PWA", "Worker threads", "Google Identity", "Vercel + VPS"],
     stats: [["13", "live games"], ["~19.6k", "lines of code"], ["Glicko-2", "skill ratings"]],
-    links: [["Play the test site", "https://cantbeatme.versusx.workers.dev"]]
+    links: [["Play the test site", "https://cantbeatme.badim.workers.dev"]]
   },
   {
     id: "finlo",
