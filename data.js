@@ -4,7 +4,7 @@
 window.PROJECTS = [
   {
     id: "versusx",
-    name: "VersusX",
+    name: "CantBeatMe",
     kind: "Real-time multiplayer games platform",
     tags: ["fullstack", "backend", "frontend"],
     tagline: "13 head-to-head games, live, in the browser, with fair ratings and a referee that can't be fooled.",
