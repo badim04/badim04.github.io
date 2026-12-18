@@ -263,7 +263,7 @@ window.PROJECTS = [
   },
   {
     id: "ensemble",
-    name: "ML Ensemble Trading System",
+    name: "ML Ensemble Trading System (Neural Alpha Analyst)",
     kind: "Machine learning + NLP",
     tags: ["data", "ds", "ai"],
     tagline: "Fifteen models vote on the market, with a news-reading AI adding the mood of the day.",
@@ -625,6 +625,28 @@ window.PROJECTS = [
     links: [["Bridgefield Care (staffing)", "https://www.bridgefieldcaresolutions.uk"], ["Crave Delight (catering)", "https://crave-delight.badim.workers.dev"], ["Glamora Beauty Hub", "https://glamora-beauty-hub.badim.workers.dev"]]
   },
   {
+    id: "baytarc",
+    name: "Baytarc Mobile",
+    kind: "Property platform app · team project",
+    tags: ["mobile", "frontend", "fullstack"],
+    tagline: "A phone app for tenants, staff and owners to handle leases, payments and property finances.",
+    problem: "Property management involves many people (tenants, staff, owners) and lots of money moving around, usually split across calls and spreadsheets.",
+    flow: [
+      ["Tenant home", "Tenants see their key information on a clean, simple home screen."],
+      ["Staff screens", "Staff manage leases, tenants and rental applications."],
+      ["Finance", "Expenses, reports, a payments desk and write-offs for the money side."],
+      ["Alerts", "Notification settings let each person choose what they are told."]
+    ],
+    genius: [
+      "My part: the flat design-system redesign, the leasing screens and the whole finance area.",
+      "About 1,500 lines added across three changes, each with tests.",
+      "Strict TypeScript and an offline-aware, secure-sign-in foundation built by the wider team."
+    ],
+    stack: ["Expo", "React Native", "TypeScript", "React Query", "Jest"],
+    stats: [["3", "feature changes by me"], ["~1,500", "lines added"], ["7", "user roles served"]],
+    links: []
+  },
+  {
     id: "technotrend",
     name: "Telecom VAS Analytics",
     kind: "Industry work · Technotrend",
@@ -652,7 +674,7 @@ window.ROLES = {
     title: "Full-stack developer, data scientist & AI automation engineer",
     lead: "I design and ship complete products (web and mobile apps, machine learning systems and AI automations) and I explain them so anyone can follow.",
     pitch: ["Ships complete products, not demos", "Data and ML background behind every decision", "AI where it does real work, with a human check where it matters"],
-    projects: ["versusx", "finlo", "caresync", "shiftpilot", "football", "prowl", "codedial", "sports", "salesbot", "prowl-video", "ai-birthday-video", "deliver", "hoodwatch", "ensemble", "forex", "j2d", "giovanni", "oikos", "browser", "llm-eval", "churn", "technotrend", "gidi", "acedup", "streakguard", "straddle", "betting3", "audit", "sites"],
+    projects: ["versusx", "finlo", "caresync", "shiftpilot", "football", "prowl", "codedial", "sports", "salesbot", "prowl-video", "ai-birthday-video", "deliver", "hoodwatch", "ensemble", "forex", "j2d", "giovanni", "oikos", "browser", "llm-eval", "churn", "technotrend", "gidi", "acedup", "streakguard", "straddle", "betting3", "audit", "sites", "baytarc"],
     skills: ["React · Next.js · TypeScript", "React Native · Expo", "Node.js · Python · Flask", "PostgreSQL · Supabase · SQLite", "XGBoost · LSTM · FinBERT", "Power BI · Tableau · SQL", "Claude · Gemini · agents", "Playwright · automation"],
     resume: "Abdulakeem_Adebayo_Master_Resume.pdf"
   },
@@ -661,7 +683,7 @@ window.ROLES = {
     title: "Full-Stack Developer",
     lead: "From database schema to the last pixel: I build complete web and mobile products, test them properly and ship them.",
     pitch: ["Real-time systems (WebSockets, live games)", "Secure data (Row-Level Security, integer money)", "Web + iOS + Android from one codebase"],
-    projects: ["versusx", "finlo", "caresync", "shiftpilot", "codedial", "j2d", "deliver", "prowl", "giovanni", "oikos", "gidi", "acedup"],
+    projects: ["versusx", "finlo", "caresync", "shiftpilot", "codedial", "j2d", "deliver", "prowl", "giovanni", "oikos", "gidi", "acedup", "baytarc"],
     skills: ["React · Next.js 15", "TypeScript", "Node.js · WebSockets", "Python · Flask · FastAPI", "PostgreSQL · Supabase", "React Native · Expo", "Vitest · Jest · Playwright", "Vercel · Docker · VPS"],
     resume: "Abdulakeem_Adebayo_Full-Stack_Developer_Resume.pdf"
   },
@@ -670,7 +692,7 @@ window.ROLES = {
     title: "Frontend Developer",
     lead: "Interfaces that are fast, clear and honest: design systems, accessible colour, smooth motion, and every empty/loading/error state handled.",
     pitch: ["Design systems and tokens", "Colour-blind-validated data viz", "Same UI on web, iOS and Android"],
-    projects: ["finlo", "versusx", "giovanni", "caresync", "prowl", "codedial", "j2d", "shiftpilot", "gidi", "sites"],
+    projects: ["finlo", "versusx", "giovanni", "caresync", "prowl", "codedial", "j2d", "shiftpilot", "gidi", "sites", "baytarc"],
     skills: ["React · Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Native Web", "Three.js", "Accessibility", "Responsive layout"],
     resume: "Abdulakeem_Adebayo_Frontend_Developer_Resume.pdf"
   },
@@ -688,7 +710,7 @@ window.ROLES = {
     title: "Mobile App Developer",
     lead: "Cross-platform apps with React Native and Expo, offline-first, store-ready and properly tested.",
     pitch: ["Play Store listing and privacy pages", "Offline-first storage (SQLite, MMKV)", "Push notifications, camera, permissions"],
-    projects: ["codedial", "finlo", "shiftpilot", "caresync", "versusx"],
+    projects: ["codedial", "finlo", "shiftpilot", "caresync", "versusx", "baytarc"],
     skills: ["React Native", "Expo · EAS", "TypeScript", "NativeWind", "Zustand", "SQLite · MMKV", "Expo Push", "Jest · Vitest"],
     resume: "Abdulakeem_Adebayo_Mobile_App_Developer_Resume.pdf"
   },
