@@ -4,7 +4,7 @@
 window.PROJECTS = [
   {
     id: "versusx",
-    name: "VersusX",
+    name: "CantBeatMe",
     kind: "Real-time multiplayer games platform",
     tags: ["fullstack", "backend", "frontend"],
     tagline: "13 head-to-head games, live, in the browser, with fair ratings and a referee that can't be fooled.",
@@ -25,7 +25,7 @@ window.PROJECTS = [
     ],
     stack: ["Node.js", "WebSockets", "SQLite", "Glicko-2", "Three.js", "PWA", "Worker threads", "Google Identity", "Vercel + VPS"],
     stats: [["13", "live games"], ["~19.6k", "lines of code"], ["Glicko-2", "skill ratings"]],
-    links: [["Play the test site", "https://badim04.github.io/versusx/"], ["Play (Vercel mirror)", "https://versusx-theta.vercel.app"]]
+    links: [["Play the test site", "https://cantbeatme.badim.workers.dev"]]
   },
   {
     id: "finlo",
@@ -465,6 +465,166 @@ window.PROJECTS = [
     ]
   },
   {
+    id: "gidi",
+    name: "Gidi",
+    kind: "Escrow checkout for social-media sellers · in beta",
+    tags: ["fullstack", "backend", "frontend"],
+    tagline: "Buy it real: the buyer's money is held safely until the order arrives.",
+    problem: "Many Nigerian shops sell through Instagram, TikTok and WhatsApp. Buyers fear scams and sellers fear no-shows, because payment happens by direct message and bank transfer.",
+    flow: [
+      ["Seller gets a link", "Each seller gets a bio link and checkout links to paste into DMs."],
+      ["Buyer pays", "No sign-up needed. The money goes into a hold, not straight to the seller."],
+      ["Order is sent", "The seller dispatches and the delivery is tracked."],
+      ["Release or dispute", "On delivery the money is released. If something is wrong, the buyer opens a dispute with evidence."],
+      ["Seller is paid", "Payouts, refunds and late-delivery credits are all recorded."]
+    ],
+    genius: [
+      "Money is stored as whole kobo in a double-entry ledger: every naira movement is two balanced rows, so the books can always be checked.",
+      "Late deliveries earn the buyer credits and feed a seller trust score, so reliability is rewarded.",
+      "A second product, Gidi Owambe, lets event planners and vendors agree quotes and pay in milestones with masked chat."
+    ],
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma 7", "Paystack", "Tailwind CSS", "Vitest"],
+    stats: [["10", "build stages done"], ["40", "database models"], ["25", "test files"]],
+    links: []
+  },
+  {
+    id: "acedup",
+    name: "Aced Up Training App",
+    kind: "Private coaching platform · in progress",
+    tags: ["fullstack", "backend", "frontend"],
+    tagline: "A private home where coaches deliver programs, sessions and demo videos to their athletes.",
+    problem: "Coaches run programs through chat apps, spreadsheets and loose video links, so athletes lose track of what to do next.",
+    flow: [
+      ["Coach invites", "The platform is invite-only. A coach invites each athlete."],
+      ["Athlete joins", "The athlete sets a password and signs in securely."],
+      ["Coach dashboard", "The coach manages their athletes in one place."],
+      ["Programs and sessions", "Next up: building programs and sessions with demo videos."]
+    ],
+    genius: [
+      "Passwords are hashed with Argon2id, the modern standard.",
+      "Sign-in sessions store only a hash of each token, so a database leak cannot be replayed to log in.",
+      "Login attempts are rate-limited in the database to stop password guessing."
+    ],
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma 7", "Argon2id", "Tailwind CSS", "Vitest"],
+    stats: [["3 of 10", "stages built"], ["78", "source files"], ["5", "test files"]],
+    links: []
+  },
+  {
+    id: "streakguard",
+    name: "StreakGuard",
+    kind: "Forex trading engine · loss-streak control",
+    tags: ["data", "ds", "automation"],
+    tagline: "One backtester, one live runner and three competing designs for stopping losing streaks.",
+    problem: "A run of consecutive losses does the most damage to a trading account, and the usual fix, betting more after a loss, makes it worse.",
+    flow: [
+      ["Real data in", "Price history is loaded from MetaTrader 5."],
+      ["Strategies propose trades", "Strategy modules suggest entries on the same data."],
+      ["Gates tighten after a loss", "Each loss is scored against 8 failure modes and answered with a time-limited fix."],
+      ["Compare the designs", "All three designs run on the same data through the same backtester."],
+      ["Live runner", "The best design can run on a MetaTrader 5 account."]
+    ],
+    genius: [
+      "The lot size is never changed because of a streak: no martingale and no staking plan.",
+      "Each fix is checked against the losing setup before it is kept, and it expires after a set time.",
+      "Testing wider stops cut stop-hunt stop-outs from 59% to 9% on the same data (AUDUSD)."
+    ],
+    stack: ["Python", "MetaTrader 5 API", "pandas", "MQL5"],
+    stats: [["3", "designs compared"], ["8", "loss failure modes"], ["~6,000", "lines of Python"]],
+    links: []
+  },
+  {
+    id: "straddle",
+    name: "News Straddle & Hedging Bot",
+    kind: "News-event trading bot · MetaTrader 5",
+    tags: ["automation", "backend"],
+    tagline: "Brackets the market before big news, then hedges automatically if the first move fails.",
+    problem: "Around news releases the price moves hard and fast, but the direction is unpredictable.",
+    flow: [
+      ["Set the news time", "You choose the release time. The bot supports up to 4 news sessions per chart."],
+      ["Two orders placed", "One buy order above the price and one sell order below."],
+      ["First one wins", "Whichever fills first becomes the trade and the other is cancelled."],
+      ["Hedge if it fails", "If the first break fails, a hedging grid of up to 8 legs engages."],
+      ["Watch it live", "An on-chart dashboard shows each session's status, countdown, trades and profit or loss."]
+    ],
+    genius: [
+      "Trades the size of the move instead of guessing its direction.",
+      "Event-driven design, with a separate Python version that talks to MetaTrader 5.",
+      "Written up with a user guide, a roadmap and a strategy document."
+    ],
+    stack: ["MQL5", "Python", "MetaTrader 5"],
+    stats: [["8", "hedge legs"], ["4", "news sessions per chart"], ["2", "versions (MQL5 and Python)"]],
+    links: []
+  },
+  {
+    id: "betting3",
+    name: "Sports Analytics Alpha Engine",
+    kind: "Sports analytics and backtesting",
+    tags: ["data", "ds", "de"],
+    tagline: "Four sports, three competing models per market, tested only on games the models had not seen.",
+    problem: "It is easy to fool yourself with a model that was tested on data it had already learned from.",
+    flow: [
+      ["Collect free data", "Results, stats and prices from public sources for soccer, NFL, tennis and NBA."],
+      ["Store and prepare", "Everything goes into a SQLite database. Features use only what was known before kick-off."],
+      ["Models compete", "Three models compete for each market and the best out-of-sample one is used."],
+      ["Test month by month", "Models retrain every 30 days and predict only the following month."],
+      ["See the results", "A Streamlit dashboard, a 2-6 leg accumulator backtester and Telegram or Discord alerts."]
+    ],
+    genius: [
+      "Walk-forward testing: the model never sees the month it is being tested on.",
+      "Prices are captured before the decision time, so nothing from the future leaks in.",
+      "Model predictions are blended with the market's own price instead of ignoring it."
+    ],
+    stack: ["Python", "SQLite", "Gradient boosting", "Streamlit", "Telegram", "Discord"],
+    stats: [["4", "sports"], ["~15.8k", "soccer matches loaded"], ["~9,000", "lines of Python"]],
+    links: []
+  },
+  {
+    id: "audit",
+    name: "Service-Charge Audit & Reconciliation",
+    kind: "Freelance finance work · residential tower",
+    tags: ["data", "va", "analyst"],
+    tagline: "Found why the monthly accounts did not add up, fixed the spreadsheet logic and documented every correction.",
+    problem: "A residential tower's 2026 service-charge statements had formula errors, so some costs, management fees and balances were wrong.",
+    flow: [
+      ["Review month by month", "Go through January to October one sheet at a time."],
+      ["Trace the formulas", "Find where sums stopped short of the expense rows and where a cell pointed to the wrong row."],
+      ["Correct them", "Extend the ranges, fix the reference and carry each closing balance into the next month."],
+      ["Check the knock-on effect", "Recalculate the management fee and closing balances that depend on the corrected totals."],
+      ["Write it up", "An audit findings report, a reconciliation memorandum and a dashboard workbook."]
+    ],
+    genius: [
+      "Fixed the root cause in the formulas instead of overwriting totals.",
+      "Followed each error through to the management fee and the closing balances.",
+      "Every correction is documented so the owners can check it."
+    ],
+    stack: ["Excel", "Word", "PDF"],
+    stats: [["10", "months reconciled"], ["3", "error types fixed"], ["3", "documents delivered"]],
+    links: []
+  },
+  {
+    id: "sites",
+    name: "Small-Business Websites",
+    kind: "Client websites",
+    tags: ["frontend", "fullstack", "va"],
+    tagline: "Fast, simple sites for a care-staffing agency, a catering brand and a hair and wig shop, plus a redesign concept for a salon.",
+    problem: "Small businesses need a clear site that loads quickly, takes enquiries and is easy for the owner to update.",
+    flow: [
+      ["Plain pages", "HTML, CSS and JavaScript with no heavy framework."],
+      ["One file for products", "On the shop sites, menu items, prices and the WhatsApp number all live in a single file."],
+      ["Orders by WhatsApp", "Customers pick items and message the business directly."],
+      ["Forms that work", "On the care site, forms send email through a mailbox sign-in, because the host disables simple mail."],
+      ["Put online", "Hosted on cPanel or Cloudflare Workers."]
+    ],
+    genius: [
+      "The care-staffing site uses no cookies and no third-party scripts.",
+      "The owner can change prices without touching code.",
+      "Includes a redesign concept for Hair by TMS, a salon brand."
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "PHP", "Cloudflare Workers"],
+    stats: [["4", "sites"], ["0", "cookies on the care site"], ["1", "file to edit for menu and prices"]],
+    links: [["Bridgefield Care (staffing)", "https://www.bridgefieldcaresolutions.uk"], ["Crave Delight (catering)", "https://crave-delight.badim.workers.dev"], ["Glamora Beauty Hub", "https://glamora-beauty-hub.badim.workers.dev"]]
+  },
+  {
     id: "technotrend",
     name: "Telecom VAS Analytics",
     kind: "Industry work · Technotrend",
@@ -492,7 +652,7 @@ window.ROLES = {
     title: "Full-stack developer, data scientist & AI automation engineer",
     lead: "I design and ship complete products (web and mobile apps, machine learning systems and AI automations) and I explain them so anyone can follow.",
     pitch: ["Ships complete products, not demos", "Data and ML background behind every decision", "AI where it does real work, with a human check where it matters"],
-    projects: ["versusx", "finlo", "caresync", "shiftpilot", "football", "prowl", "codedial", "sports", "salesbot", "prowl-video", "ai-birthday-video", "deliver", "hoodwatch", "ensemble", "forex", "j2d", "giovanni", "oikos", "browser", "llm-eval", "churn", "technotrend"],
+    projects: ["versusx", "finlo", "caresync", "shiftpilot", "football", "prowl", "codedial", "sports", "salesbot", "prowl-video", "ai-birthday-video", "deliver", "hoodwatch", "ensemble", "forex", "j2d", "giovanni", "oikos", "browser", "llm-eval", "churn", "technotrend", "gidi", "acedup", "streakguard", "straddle", "betting3", "audit", "sites"],
     skills: ["React · Next.js · TypeScript", "React Native · Expo", "Node.js · Python · Flask", "PostgreSQL · Supabase · SQLite", "XGBoost · LSTM · FinBERT", "Power BI · Tableau · SQL", "Claude · Gemini · agents", "Playwright · automation"],
     resume: "Abdulakeem_Adebayo_Master_Resume.pdf"
   },
@@ -501,7 +661,7 @@ window.ROLES = {
     title: "Full-Stack Developer",
     lead: "From database schema to the last pixel: I build complete web and mobile products, test them properly and ship them.",
     pitch: ["Real-time systems (WebSockets, live games)", "Secure data (Row-Level Security, integer money)", "Web + iOS + Android from one codebase"],
-    projects: ["versusx", "finlo", "caresync", "shiftpilot", "codedial", "j2d", "deliver", "prowl", "giovanni", "oikos"],
+    projects: ["versusx", "finlo", "caresync", "shiftpilot", "codedial", "j2d", "deliver", "prowl", "giovanni", "oikos", "gidi", "acedup"],
     skills: ["React · Next.js 15", "TypeScript", "Node.js · WebSockets", "Python · Flask · FastAPI", "PostgreSQL · Supabase", "React Native · Expo", "Vitest · Jest · Playwright", "Vercel · Docker · VPS"],
     resume: "Abdulakeem_Adebayo_Full-Stack_Developer_Resume.pdf"
   },
@@ -510,7 +670,7 @@ window.ROLES = {
     title: "Frontend Developer",
     lead: "Interfaces that are fast, clear and honest: design systems, accessible colour, smooth motion, and every empty/loading/error state handled.",
     pitch: ["Design systems and tokens", "Colour-blind-validated data viz", "Same UI on web, iOS and Android"],
-    projects: ["finlo", "versusx", "giovanni", "caresync", "prowl", "codedial", "j2d", "shiftpilot"],
+    projects: ["finlo", "versusx", "giovanni", "caresync", "prowl", "codedial", "j2d", "shiftpilot", "gidi", "sites"],
     skills: ["React · Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "React Native Web", "Three.js", "Accessibility", "Responsive layout"],
     resume: "Abdulakeem_Adebayo_Frontend_Developer_Resume.pdf"
   },
@@ -519,7 +679,7 @@ window.ROLES = {
     title: "Backend Developer",
     lead: "Servers that stay correct under pressure: real-time game referees, audited ledgers, database-level security, cron jobs and integrations.",
     pitch: ["Authoritative WebSocket servers", "Postgres schemas with RLS and SQL functions", "Scheduled jobs, webhooks and third-party APIs"],
-    projects: ["versusx", "shiftpilot", "caresync", "deliver", "football", "hoodwatch", "oikos", "browser", "technotrend"],
+    projects: ["versusx", "shiftpilot", "caresync", "deliver", "football", "hoodwatch", "oikos", "browser", "technotrend", "gidi", "acedup"],
     skills: ["Node.js", "Python", "PostgreSQL", "Supabase", "SQLite", "WebSockets", "REST APIs", "Docker · VPS"],
     resume: "Abdulakeem_Adebayo_Backend_Developer_Resume.pdf"
   },
@@ -537,7 +697,7 @@ window.ROLES = {
     title: "Data Scientist",
     lead: "Models that survive contact with reality: leakage-safe features, honest validation, and systems that retrain and re-calibrate themselves.",
     pitch: ["Prediction systems retrained automatically", "Forecasts that show their own error", "Results explained to non-technical people"],
-    projects: ["football", "sports", "ensemble", "finlo", "forex", "churn", "technotrend"],
+    projects: ["football", "sports", "ensemble", "finlo", "forex", "churn", "technotrend", "betting3", "streakguard"],
     skills: ["Python · pandas", "XGBoost · scikit-learn", "LSTM · Transformers", "FinBERT · NLP", "Poisson · statistics", "Backtesting", "SQL", "Streamlit"],
     resume: "Abdulakeem_Adebayo_Data_Scientist_Resume.pdf"
   },
@@ -546,7 +706,7 @@ window.ROLES = {
     title: "Data Analyst",
     lead: "I turn messy data into decisions people act on: funnels, A/B tests, dashboards and clear write-ups.",
     pitch: ["+15% retention from behaviour analysis", "−30% reporting time with BI dashboards", "Google & Azubi certified"],
-    projects: ["technotrend", "churn", "sports", "football", "finlo"],
+    projects: ["technotrend", "churn", "sports", "football", "finlo", "audit", "betting3"],
     skills: ["SQL", "Power BI", "Tableau", "Excel · VBA", "Python · pandas", "A/B testing", "Funnel & cohort analysis", "Data storytelling"],
     resume: "Abdulakeem_Adebayo_Data_Analyst_Resume.pdf"
   },
@@ -555,7 +715,7 @@ window.ROLES = {
     title: "Data Engineer",
     lead: "Pipelines that collect, clean, store and serve data reliably: resumable, cached, scheduled and kind to their sources.",
     pitch: ["Resumable backfills (~9,000 matches)", "Scheduled jobs (GitHub Actions, pg_cron)", "Ingestion with dedupe and review queues"],
-    projects: ["football", "sports", "finlo", "shiftpilot", "salesbot", "technotrend"],
+    projects: ["football", "sports", "finlo", "shiftpilot", "salesbot", "technotrend", "betting3"],
     skills: ["Python ETL", "SQL", "PostgreSQL · SQLite", "GitHub Actions", "pg_cron", "Caching · backoff", "JSON APIs", "Docker"],
     resume: "Abdulakeem_Adebayo_Data_Engineer_Resume.pdf"
   },
@@ -564,7 +724,7 @@ window.ROLES = {
     title: "AI Automation Engineer",
     lead: "I connect LLMs, APIs, bots and browsers into workflows that run on their own, with a human check wherever it matters.",
     pitch: ["Email → AI extraction → review queue", "Tool-using chatbots on real data", "Multi-agent pipelines and browser robots"],
-    projects: ["shiftpilot", "salesbot", "prowl", "finlo", "browser", "hoodwatch", "sports", "oikos"],
+    projects: ["shiftpilot", "salesbot", "prowl", "finlo", "browser", "hoodwatch", "sports", "oikos", "straddle"],
     skills: ["Claude API", "Gemini function calling", "Agents & tools", "Telegram bots", "Playwright", "Webhooks · cron", "Python · Node.js", "Supabase"],
     resume: "Abdulakeem_Adebayo_AI_Automation_Engineer_Resume.pdf"
   },
@@ -600,7 +760,7 @@ window.ROLES = {
     title: "Virtual Assistant",
     lead: "Organised, discreet and tech-savvy: I keep projects moving, prepare the documents and reports, run e-commerce back-office work, and automate the repetitive bits.",
     pitch: ["Stakeholder coordination and follow-ups", "Reports in Excel and Power BI", "E-commerce catalogue and listings"],
-    projects: ["salesbot", "technotrend", "prowl-video", "oikos", "churn"],
+    projects: ["salesbot", "technotrend", "prowl-video", "oikos", "churn", "audit", "sites"],
     skills: ["Email & calendar", "Scheduling", "Excel · Google Sheets", "Word · PDF · PowerPoint", "Product listings", "Research", "AI tools", "Customer enquiries"],
     resume: "Abdulakeem_Adebayo_Virtual_Assistant_Resume.pdf"
   },
@@ -627,7 +787,7 @@ window.ROLES = {
     title: "Executive Assistant",
     lead: "Organised, discreet and tech-savvy: I keep stakeholders aligned, prepare the documents and reports, and use automation to take the repetitive work off your plate.",
     pitch: ["Client and provider coordination, follow-ups", "Reports and board-ready documents", "AI tools and automation for admin work"],
-    projects: ["technotrend", "salesbot", "oikos", "prowl-video"],
+    projects: ["technotrend", "salesbot", "oikos", "prowl-video", "audit"],
     skills: ["Calendar & inbox", "Stakeholder coordination", "Reports · Excel · Power BI", "Word · PDF · PowerPoint", "Research & summaries", "Confidentiality", "AI productivity tools", "Customer enquiries"],
     resume: "Abdulakeem_Adebayo_Executive_Assistant_Resume.pdf"
   },
